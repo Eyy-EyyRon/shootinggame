@@ -1,0 +1,123 @@
+:root {
+    --bg-color: #0f0f13;
+    --text-color: #e0e0e0;
+    --accent-color: #ff4757;
+    --accent-hover: #ff6b81;
+    --ui-bg: rgba(15, 15, 19, 0.85);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-color);
+    user-select: none;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    cursor: crosshair;
+}
+
+#ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#score {
+    position: absolute;
+    top: 30px;
+    left: 40px;
+    font-size: 32px;
+    font-weight: 900;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    letter-spacing: 2px;
+}
+
+#instructions {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    font-weight: 400;
+    opacity: 0.5;
+    letter-spacing: 1px;
+}
+
+#game-over {
+    background: var(--ui-bg);
+    padding: 50px 80px;
+    border-radius: 24px;
+    text-align: center;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    pointer-events: auto;
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+#game-over.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.9) translateY(20px);
+}
+
+#game-over h1 {
+    margin: 0 0 10px 0;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--accent-color);
+    text-shadow: 0 0 20px rgba(255, 71, 87, 0.4);
+    letter-spacing: -2px;
+}
+
+#game-over p {
+    font-size: 24px;
+    margin-bottom: 40px;
+    color: #a4b0be;
+}
+
+#final-score {
+    color: #fff;
+    font-weight: 700;
+}
+
+#restart-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    font-size: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    transition: all 0.2s;
+    font-weight: 700;
+    box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+}
+
+#restart-btn:hover {
+    transform: translateY(-2px);
+    background: var(--accent-hover);
+    box-shadow: 0 15px 25px rgba(255, 71, 87, 0.4);
+}
+
+#restart-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 5px 10px rgba(255, 71, 87, 0.3);
+}
